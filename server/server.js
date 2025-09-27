@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import todoRoutes from "./src/routes/todo.routes.js";
-
+import assignmentRoutes from "./src/routes/assignment.routes.js";
 dotenv.config();
 const app = express();
 
@@ -13,6 +13,7 @@ app.use("/api/todos", todoRoutes);
 
 // Routes demo
 app.get("/", (req, res) => res.send("API running..."));
+app.use("/api/assignments", assignmentRoutes);
 
 // Connect MongoDB
 mongoose
